@@ -971,7 +971,8 @@
             position: relative;
         }
 
-        .photo-img-wrap img {
+        .photo-img-wrap img,
+        .photo-img-wrap video {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -979,7 +980,8 @@
             transition: transform 0.4s ease;
         }
 
-        .gallery-photo-card:hover .photo-img-wrap img {
+        .gallery-photo-card:hover .photo-img-wrap img,
+        .gallery-photo-card:hover .photo-img-wrap video {
             transform: scale(1.08);
         }
 
@@ -1700,7 +1702,7 @@
             </div>
         </section>
 
-        <!-- 8. REELS Y MOMENTOS EN VIDEO (FOTOS / PRELOAD METADATA) -->
+        <!-- 8. REELS Y MOMENTOS EN VIDEO -->
         <section class="showcase-enclosure-glass">
             <div class="enclosure-header-row">
                 <span class="enclosure-title-main">Momentos AURA</span>
@@ -1709,31 +1711,40 @@
 
             <div class="carousel-inner-track">
 
-                <!-- VIDEO 1: PELOTERO -->
-                <div class="reel-scroll-card" onclick="openLightboxFromDirect('https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=900&auto=format&fit=crop&q=80', 'Así se vive un día de Pelotero en AURA 💚', false)">
-                    <span class="reel-scroll-tag">Pelotero</span>
-                    <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=500&auto=format&fit=crop&q=80" alt="Pelotero Libre AURA" loading="lazy" onerror="handleMediaFallback(this)">
-                    <div class="reel-scroll-caption">Pelotero Libre &amp; Risas</div>
+                <!-- VIDEO 1: SALÓN Y JUEGOS -->
+                <div class="reel-scroll-card" onclick="openLightboxFromDirect('general.mp4', 'Salón climatizado & Sala de juegos · AURA Eventos', true)">
+                    <span class="reel-scroll-tag">El Salón</span>
+                    <video class="aura-preview-video" autoplay loop muted playsinline webkit-playsinline preload="auto">
+                        <source src="./general.mp4#t=0.001" type="video/mp4">
+                        <source src="https://raw.githubusercontent.com/linkuniversal/auraeventos/main/general.mp4#t=0.001" type="video/mp4">
+                    </video>
+                    <div class="reel-scroll-caption">Salón &amp; Sala de juegos</div>
                 </div>
 
-                <!-- VIDEO 2: CUMPLE ENZO TOY STORY -->
-                <div class="reel-scroll-card" onclick="openLightboxFromDirect('https://images.unsplash.com/photo-1513151233558-d860c5398176?w=900&auto=format&fit=crop&q=80', 'Cumple de Enzo 🧸 Toy Story 2 Añitos', false)">
-                    <span class="reel-scroll-tag">Toy Story</span>
-                    <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=500&auto=format&fit=crop&q=80" alt="Cumple Toy Story" loading="lazy" onerror="handleMediaFallback(this)">
-                    <div class="reel-scroll-caption">Cumple de Enzo</div>
+                <!-- VIDEO 2: CUMPLEAÑOS -->
+                <div class="reel-scroll-card" onclick="openLightboxFromDirect('cumpleañosniño.mp4', 'Celebraciones pensadas para disfrutar sin preocuparse por nada', true)">
+                    <span class="reel-scroll-tag">Cumpleaños</span>
+                    <video class="aura-preview-video" autoplay loop muted playsinline webkit-playsinline preload="auto">
+                        <source src="./cumplea%C3%B1osni%C3%B1o.mp4#t=0.001" type="video/mp4">
+                        <source src="https://raw.githubusercontent.com/linkuniversal/auraeventos/main/cumplea%C3%B1osni%C3%B1o.mp4#t=0.001" type="video/mp4">
+                    </video>
+                    <div class="reel-scroll-caption">Jugar, reírse y divertirse</div>
                 </div>
 
-                <!-- VIDEO 3: PRIMER AÑITO ARYA -->
-                <div class="reel-scroll-card" onclick="openLightboxFromDirect('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=900&auto=format&fit=crop&q=80', 'Primer Añito de Arya 🦋 Magia Pastel', false)">
-                    <span class="reel-scroll-tag">Primer Añito</span>
-                    <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=500&auto=format&fit=crop&q=80" alt="Primer Añito Arya" loading="lazy" onerror="handleMediaFallback(this)">
-                    <div class="reel-scroll-caption">Arya 1er Añito</div>
+                <!-- VIDEO 3: TALLER DE PASCUA -->
+                <div class="reel-scroll-card" onclick="openLightboxFromDirect('pascua2026.mp4', 'Taller de Pascua en Aura Eventos 🐣💫', true)">
+                    <span class="reel-scroll-tag">Talleres</span>
+                    <video class="aura-preview-video" autoplay loop muted playsinline webkit-playsinline preload="auto">
+                        <source src="./pascua2026.mp4#t=0.001" type="video/mp4">
+                        <source src="https://raw.githubusercontent.com/linkuniversal/auraeventos/main/pascua2026.mp4#t=0.001" type="video/mp4">
+                    </video>
+                    <div class="reel-scroll-caption">Taller de Pascua 🐣</div>
                 </div>
 
             </div>
         </section>
 
-        <!-- 9. CARTA & ESPACIOS (EXACTAMENTE FOTOS CURADAS ULTRA-RÁPIDAS) -->
+        <!-- 9. CARTA & ESPACIOS (GALERÍA REAL DE AURA EVENTOS) -->
         <section class="showcase-enclosure-glass" style="background: rgba(2, 72, 42, 0.85);">
             <div class="enclosure-header-row">
                 <span class="enclosure-title-main">Nuestros Festejos</span>
@@ -2165,28 +2176,39 @@
     <!-- CONTROLADORES JAVASCRIPT ULTRA-EFICIENTES -->
     <script>
         // ==========================================================================
-        // 1. DATASET DE FOTOS CON FALLBACK RESISTENTE ANTI-ROTURAS
+        // 1. DATASET REAL DE FOTOS Y VIDEOS DE AURA EVENTOS (CERO UNSPLASH)
         // ==========================================================================
-        const VERIFIED_FALLBACK = "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600&auto=format&fit=crop&q=80";
+        const AURA_RAW_BASE = "https://raw.githubusercontent.com/linkuniversal/auraeventos/main/";
+        const VERIFIED_FALLBACK = "./decoraciongeneral.webp";
+
+        function getAuraMediaUrl(file, useRaw = false) {
+            if (!file) return VERIFIED_FALLBACK;
+            if (/^https?:\/\//i.test(file)) return file;
+            return (useRaw ? AURA_RAW_BASE : "./") + encodeURI(file);
+        }
 
         const masterCatalog = [
-            { file: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&auto=format&fit=crop&q=80", title: "Arya 1er Añito · Mariposas Pastel", cat: "Cumpleaños" },
-            { file: "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600&auto=format&fit=crop&q=80", title: "Enzo Cumplió 2 · Toy Story", cat: "Temáticas" },
-            { file: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=600&auto=format&fit=crop&q=80", title: "Amira · Cumpleaños K-Pop", cat: "Cumpleaños" },
-            { file: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&auto=format&fit=crop&q=80", title: "Martina Cumplió 2 en AURA", cat: "Cumpleaños" },
-            { file: "https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=600&auto=format&fit=crop&q=80", title: "Sector Kids & Pelotero Libre", cat: "Pelotero" },
-            { file: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&auto=format&fit=crop&q=80", title: "Salón Climatizado & Mesas Vestidas", cat: "El Salón" },
-            { file: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=80", title: "Guillermina Cumplió 6", cat: "Cumpleaños" },
-            { file: "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=600&auto=format&fit=crop&q=80", title: "Taller de Pascua & Chocolatería", cat: "Talleres" }
+            { file: "cumpleañosniña.webp", title: "Cumpleaños infantil · Decoración temática", cat: "Cumpleaños" },
+            { file: "cumpleañosniño.webp", title: "Festejos pensados para jugar y divertirse", cat: "Cumpleaños" },
+            { file: "decoraciondeprincesas.webp", title: "Decoración temática · Princesas", cat: "Temáticas" },
+            { file: "decoraciongeneral.webp", title: "Decoración amplia & Sector de fotos", cat: "El Salón" },
+            { file: "general.mp4", title: "Pelotero estructural & Sala de juegos", cat: "Pelotero", isVideo: true },
+            { file: "pascua2026.mp4", title: "Taller de Pascua en Aura Eventos 🐣", cat: "Talleres", isVideo: true },
+            { file: "cumpleañosniño.mp4", title: "Celebraciones pensadas para disfrutar", cat: "Temáticas", isVideo: true }
         ];
 
-        function handleMediaFallback(imgElement) {
+        function handleMediaFallback(imgElement, originalFile) {
+            if (!imgElement.dataset.rawTried && originalFile) {
+                imgElement.dataset.rawTried = "1";
+                imgElement.src = getAuraMediaUrl(originalFile, true);
+                return;
+            }
             imgElement.onerror = null;
             imgElement.src = VERIFIED_FALLBACK;
         }
 
         // ==========================================================================
-        // 2. RENDERIZADOR Y FILTROS DE GALERÍA
+        // 2. RENDERIZADOR Y FILTROS DE GALERÍA (FOTOS Y VIDEOS REALES)
         // ==========================================================================
         let currentFilter = 'all';
         let renderedItems = [];
@@ -2200,6 +2222,38 @@
                 [copy[i], copy[j]] = [copy[j], copy[i]];
             }
             return copy;
+        }
+
+        function safePlayVideo(v) {
+            if (!v) return;
+            v.defaultMuted = true;
+            v.muted = true;
+            v.loop = true;
+            const p = v.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+
+        function initPreviewVideosObserver() {
+            const vids = document.querySelectorAll('.aura-preview-video');
+            vids.forEach(v => {
+                v.defaultMuted = true;
+                v.muted = true;
+                v.loop = true;
+                v.addEventListener('loadeddata', () => safePlayVideo(v), { once: true });
+                v.addEventListener('canplay', () => safePlayVideo(v), { once: true });
+            });
+
+            if ('IntersectionObserver' in window) {
+                const obs = new IntersectionObserver(entries => {
+                    entries.forEach(en => {
+                        if (en.isIntersecting) safePlayVideo(en.target);
+                        else { try { en.target.pause(); } catch (_) {} }
+                    });
+                }, { rootMargin: '160px 0px', threshold: 0.05 });
+                vids.forEach(v => obs.observe(v));
+            } else {
+                vids.forEach(v => safePlayVideo(v));
+            }
         }
 
         function renderGallery() {
@@ -2218,15 +2272,36 @@
                 card.className = 'gallery-photo-card';
                 card.onclick = () => openLightbox(idx);
 
-                card.innerHTML = `
-                    <div class="photo-img-wrap">
-                        <span class="photo-cat-tag">${item.cat}</span>
-                        <img src="${item.file}" alt="${item.title}" fetchpriority="high" decoding="async" onerror="handleMediaFallback(this)">
-                    </div>
-                    <span class="photo-title-label">${item.title}</span>
-                `;
+                const localUrl = getAuraMediaUrl(item.file, false);
+                const rawUrl = getAuraMediaUrl(item.file, true);
+
+                if (item.isVideo) {
+                    card.innerHTML = `
+                        <div class="photo-img-wrap">
+                            <span class="photo-cat-tag">${item.cat}</span>
+                            <video class="aura-preview-video" autoplay loop muted playsinline webkit-playsinline preload="auto">
+                                <source src="${localUrl}#t=0.001" type="video/mp4">
+                                <source src="${rawUrl}#t=0.001" type="video/mp4">
+                            </video>
+                        </div>
+                        <span class="photo-title-label">${item.title}</span>
+                    `;
+                } else {
+                    card.innerHTML = `
+                        <div class="photo-img-wrap">
+                            <span class="photo-cat-tag">${item.cat}</span>
+                            <img src="${localUrl}" alt="${item.title}" fetchpriority="high" decoding="async">
+                        </div>
+                        <span class="photo-title-label">${item.title}</span>
+                    `;
+                    const imgEl = card.querySelector('img');
+                    imgEl.onerror = () => handleMediaFallback(imgEl, item.file);
+                }
+
                 container.appendChild(card);
             });
+
+            initPreviewVideosObserver();
         }
 
         function reshuffleGallery() {
@@ -2318,6 +2393,8 @@
 
         function closeLightbox(e) {
             if (e && e.stopPropagation) e.stopPropagation();
+            const playingVid = lbMediaContainer.querySelector('video');
+            if (playingVid) { try { playingVid.pause(); } catch (_) {} }
             lbModal.classList.remove('active');
             lbMediaContainer.innerHTML = '';
         }
@@ -2333,10 +2410,24 @@
             if (lbPrevBtn) lbPrevBtn.style.display = showArrows;
             if (lbNextBtn) lbNextBtn.style.display = showArrows;
 
+            const localUrl = getAuraMediaUrl(item.file, false);
+            const rawUrl = getAuraMediaUrl(item.file, true);
+
             if (item.isVideo) {
-                lbMediaContainer.innerHTML = `<video src="${item.file}" controls autoplay loop playsinline style="max-width:100%;max-height:100%;border-radius:14px;" onerror="handleMediaFallback(this)"></video>`;
+                lbMediaContainer.innerHTML = `
+                    <video controls autoplay loop playsinline webkit-playsinline style="max-width:100%;max-height:100%;border-radius:14px;">
+                        <source src="${localUrl}#t=0.001" type="video/mp4">
+                        <source src="${rawUrl}#t=0.001" type="video/mp4">
+                    </video>`;
+                const vid = lbMediaContainer.querySelector('video');
+                if (vid) {
+                    const p = vid.play();
+                    if (p && typeof p.catch === 'function') p.catch(() => {});
+                }
             } else {
-                lbMediaContainer.innerHTML = `<img src="${item.file}" alt="${item.title}" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;" onerror="handleMediaFallback(this)">`;
+                lbMediaContainer.innerHTML = `<img src="${localUrl}" alt="${item.title}" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;">`;
+                const imgEl = lbMediaContainer.querySelector('img');
+                imgEl.onerror = () => handleMediaFallback(imgEl, item.file);
             }
         }
 
@@ -2410,6 +2501,17 @@
             renderGallery();
             initSmartFloatingWhatsApp();
             initAuraMap();
+
+            const unlockAuraVideos = () => {
+                document.querySelectorAll('.aura-preview-video').forEach(v => {
+                    const r = v.getBoundingClientRect();
+                    if (r.bottom >= -160 && r.top <= window.innerHeight + 160) {
+                        safePlayVideo(v);
+                    }
+                });
+            };
+            window.addEventListener('touchstart', unlockAuraVideos, { once: true, passive: true });
+            window.addEventListener('pointerdown', unlockAuraVideos, { once: true, passive: true });
         });
     </script>
 </body>
